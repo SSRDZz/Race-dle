@@ -1,0 +1,8 @@
+name = "unity-discord-template"
+compatibility_date = "2026-12-01"
+pages_build_output_dir = ".svelte-kit/cloudflare"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "race-dle-db"
+database_id = "cc238213-8b0a-4ac7-8552-eae52c5f5a90"
