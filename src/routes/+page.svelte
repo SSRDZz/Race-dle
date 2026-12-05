@@ -100,6 +100,11 @@
             background: #000;
         "
   ></canvas>
+  <div
+    style="position:fixed;top:0;left:0;z-index:9999;color:#0f0;font:12px monospace;background:#000a;padding:2px 6px;pointer-events:none"
+  >
+    {debugMsg}
+  </div>
 </body>
 
 <style>
