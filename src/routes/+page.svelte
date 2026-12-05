@@ -12,7 +12,16 @@
   function sendTokenToUnity() {
     const session = getSession();
     if (!unityInstance || !session || tokenSent) return;
-    unityInstance.SendMessage("ScoreClient", "SetToken", session.accessToken);
+    const u = session.user;
+    unityInstance.SendMessage(
+      "ScoreClient",
+      "SetSession",
+      JSON.stringify({
+        accessToken: session.accessToken,
+        id: u.id,
+        displayName: u.global_name ?? u.username,
+      }),
+    );
     tokenSent = true;
   }
 
