@@ -8,14 +8,16 @@
   let unityInstance: any;
   let discordHelper: DiscordHelper;
   let tokenSent = false;
+  let debugMsg = "starting...";
 
   function sendTokenToUnity() {
     const session = getSession();
-    console.log("[page] sendTokenToUnity", {
-      unity: !!unityInstance,
-      session: !!session,
-      alreadySent: tokenSent,
-    });
+    debugMsg = `unity:${!!unityInstance} session:${!!session} sent:${tokenSent}`;
+    // console.log("[page] sendTokenToUnity", {
+    //   unity: !!unityInstance,
+    //   session: !!session,
+    //   alreadySent: tokenSent,
+    // });
     if (!unityInstance || !session || tokenSent) return;
     const u = session.user;
     unityInstance.SendMessage(
@@ -28,6 +30,7 @@
       }),
     );
     tokenSent = true;
+    debugMsg += " -> sent";
   }
 
   onMount(() => {
@@ -36,7 +39,10 @@
       discordHelper
         .setupParentIframe()
         .then(() => sendTokenToUnity())
-        .catch((e) => console.warn("Discord login failed:", e));
+        .catch((e) => {
+          console.warn("Discord login failed:", e);
+          debugMsg = "login failed: " + (e?.message ?? e);
+        });
     } catch (e) {
       console.warn("Not running inside Discord:", e);
     }
