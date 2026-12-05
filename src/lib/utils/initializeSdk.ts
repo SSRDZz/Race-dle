@@ -1,6 +1,24 @@
 import { DiscordSDK } from "@discord/embedded-app-sdk";
 import { config } from "../config";
 
+// What the rest of the app needs after login.
+export interface DiscordSession {
+    accessToken: string;
+    user: {
+        id: string;
+        username: string;
+        global_name?: string | null;
+        avatar?: string | null;
+    };
+}
+
+let session: DiscordSession | null = null;
+
+// Returns the logged-in player, or null if login hasn't finished (or failed).
+export function getSession(): DiscordSession | null {
+    return session;
+}
+
 export async function initializeSdk(): Promise<DiscordSDK> {
     if (typeof config.CLIENT_ID !== "string") {
         throw new Error("Must specify 'CLIENT_ID'");
@@ -23,9 +41,14 @@ export async function initializeSdk(): Promise<DiscordSDK> {
         },
         body: JSON.stringify({ code }),
     });
+    if (!response.ok) throw new Error("Token exchange failed: " + response.status);
     const { access_token } = await response.json();
 
-    await discordSdk.commands.authenticate({ access_token });
+    const auth = await discordSdk.commands.authenticate({ access_token });
+    if (!auth) throw new Error("Discord authenticate failed");
+
+    // Keep the token and user so the page can hand them to Unity.
+    session = { accessToken: access_token, user: auth.user };
 
     return discordSdk;
 }

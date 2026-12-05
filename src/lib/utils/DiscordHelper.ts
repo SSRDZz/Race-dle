@@ -1,8 +1,10 @@
 import { initializeSdk } from "./initializeSdk";
 import type { MessageData } from "./types";
+import type { DiscordSDK } from "@discord/embedded-app-sdk";
 
 export class DiscordHelper {
     private iframe: HTMLIFrameElement;
+    private discordSdk!: DiscordSDK;
 
     constructor() {
         this.iframe = document.createElement("iframe");
@@ -11,7 +13,7 @@ export class DiscordHelper {
     }
 
     async setupParentIframe() {
-        const discordSdk = await initializeSdk();
+        this.discordSdk = await initializeSdk();
         this.notifyChildParentIsReady();
         window.addEventListener("message", this.handleMessage.bind(this));
     }
@@ -25,7 +27,7 @@ export class DiscordHelper {
 
         const { nonce, event, command, data, args } = messageData;
 
-        const handleSubscribeEvent = (eventData) => {
+        const handleSubscribeEvent = (eventData: any) => {
             this.postMessageToChild({
                 event,
                 command: "DISPATCH",
@@ -39,14 +41,14 @@ export class DiscordHelper {
                 break;
             case "SUBSCRIBE":
                 this.validateEvent(event);
-                discordSdk.subscribe(event, handleSubscribeEvent, args);
+                this.discordSdk.subscribe(event as any, handleSubscribeEvent, args);
                 break;
             case "UNSUBSCRIBE":
                 this.validateEvent(event);
-                discordSdk.unsubscribe(event, handleSubscribeEvent);
+                this.discordSdk.unsubscribe(event as any, handleSubscribeEvent);
                 break;
             case "SET_ACTIVITY":
-                const reply = await discordSdk.commands.setActivity(
+                const reply = await this.discordSdk.commands.setActivity(
                     data as any
                 );
                 this.postMessageToChild({ nonce, event, command, data: reply });
