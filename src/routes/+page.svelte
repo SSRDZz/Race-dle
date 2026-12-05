@@ -11,6 +11,11 @@
 
   function sendTokenToUnity() {
     const session = getSession();
+    console.log("[page] sendTokenToUnity", {
+      unity: !!unityInstance,
+      session: !!session,
+      alreadySent: tokenSent,
+    });
     if (!unityInstance || !session || tokenSent) return;
     const u = session.user;
     unityInstance.SendMessage(
