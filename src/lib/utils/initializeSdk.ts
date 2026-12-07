@@ -41,8 +41,12 @@ export async function initializeSdk(): Promise<DiscordSDK> {
         },
         body: JSON.stringify({ code }),
     });
-    if (!response.ok) throw new Error("Token exchange failed: " + response.status);
+    if (!response.ok) {
+        throw new Error("Token exchange failed: " + response.status + " " + (await response.text()));
+    }
+    
     const { access_token } = await response.json();
+    if (!access_token) throw new Error("No access token in response");
 
     const auth = await discordSdk.commands.authenticate({ access_token });
     if (!auth) throw new Error("Discord authenticate failed");
