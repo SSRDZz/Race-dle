@@ -9,6 +9,7 @@
   let discordHelper: DiscordHelper;
   let tokenSent = false;
   let debugMsg = "starting...";
+  let loginError = "";
 
   function sendTokenToUnity() {
     const session = getSession();
@@ -41,7 +42,7 @@
         .then(() => sendTokenToUnity())
         .catch((e) => {
           console.warn("Discord login failed:", e);
-          debugMsg = "login failed: " + (e?.message ?? e);
+          loginError = " | login failed: " + (e?.message ?? JSON.stringify(e));
         });
     } catch (e) {
       console.warn("Not running inside Discord:", e);
