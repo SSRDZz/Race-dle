@@ -32,7 +32,7 @@
       {#if current === "terms"}
         <a href="/privacy">Privacy Policy</a>
       {:else}
-        <a href="/terms">Terms of Service</a>
+        <a href="/term">Terms of Service</a>
       {/if}
       <a href="mailto:{legal.contactEmail}">Contact us</a>
     </footer>
