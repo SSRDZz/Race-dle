@@ -37,7 +37,17 @@ export async function POST({ request }) {
         console.error("Discord token error:", response.status, text);
         // TEMPORARY while debugging: send Discord's reason back so it shows on screen.
         // Once login works, replace the detail with a generic message.
-        return json({ error: "Discord said: " + text }, { status: 502 });
+        return json(
+    {
+        error: "Discord said: " + text,
+        debug: {
+                clientId,
+                secretLength: env.CLIENT_SECRET!.length,
+                trimmedLength: clientSecret!.length,
+            },
+            },
+            { status: 502 },
+        );
     }
 
     const { access_token } = JSON.parse(text);
