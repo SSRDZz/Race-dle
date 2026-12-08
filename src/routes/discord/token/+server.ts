@@ -32,12 +32,14 @@ export async function POST({ request }) {
     });
 
     const text = await response.text();
+    const clientId = env.CLIENT_ID?.trim();
+    const clientSecret = env.CLIENT_SECRET?.trim();
 
     if (!response.ok) {
         console.error("Discord token error:", response.status, text);
         // TEMPORARY while debugging: send Discord's reason back so it shows on screen.
         // Once login works, replace the detail with a generic message.
-        return json(
+    return json(
     {
         error: "Discord said: " + text,
         debug: {
