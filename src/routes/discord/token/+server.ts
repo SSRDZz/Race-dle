@@ -3,11 +3,11 @@ import { error, json } from "@sveltejs/kit";
 
 export async function POST({ request }) {
     // Check the credentials exist in this environment (never print their values).
-    if (!env.CLIENT_ID || !env.CLIENT_SECRET) {
-        return json(
-            { error: "Server is missing CLIENT_ID or CLIENT_SECRET" },
-            { status: 500 },
-        );
+    const missing: string[] = [];
+    if (!env.CLIENT_ID) missing.push("CLIENT_ID");
+    if (!env.CLIENT_SECRET) missing.push("CLIENT_SECRET");
+    if (missing.length) {
+        return json({ error: "Missing: " + missing.join(", ") }, { status: 500 });
     }
 
     let code: string | undefined;
