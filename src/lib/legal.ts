@@ -5,8 +5,8 @@ export const legal = {
 	appName: 'Race-dle',
 
 	// TODO: replace both of these before you publish.
-	operatorName: 'YOUR NAME',
-	contactEmail: 'you@example.com',
+	operatorName: 'Teerawat Lappanich',
+	contactEmail: 'sardzazas@gmail.com',
 
 	operatorCountry: 'Thailand',
 	lastUpdated: '23 November 2026',
