@@ -22,7 +22,7 @@
     if (!unityInstance || !session || tokenSent) return;
     const u = session.user;
     unityInstance.SendMessage(
-      "ScoreClient",
+      "Login",
       "SetSession",
       JSON.stringify({
         accessToken: session.accessToken,
