@@ -58,9 +58,9 @@ export async function initializeSdk(): Promise<DiscordSDK> {
     //     body: JSON.stringify({ accessToken: access_token })
     // });
 
-    } catch (e) {
-    console.error("login call failed", e);
-    }
+    // } catch (e) {
+    // console.error("login call failed", e);
+    // }
 
     // Keep the token and user so the page can hand them to Unity.
     session = { accessToken: access_token, user: auth.user };
