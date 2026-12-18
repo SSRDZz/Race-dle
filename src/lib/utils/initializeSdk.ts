@@ -49,7 +49,18 @@ export async function initializeSdk(): Promise<DiscordSDK> {
     if (!access_token) throw new Error("No access token in response");
 
     const auth = await discordSdk.commands.authenticate({ access_token });
+    
     if (!auth) throw new Error("Discord authenticate failed");
+    try {
+    await fetch("/api/login", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ accessToken: access_token })
+    });
+
+    } catch (e) {
+    console.error("login call failed", e);
+    }
 
     // Keep the token and user so the page can hand them to Unity.
     session = { accessToken: access_token, user: auth.user };
