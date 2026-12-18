@@ -53,6 +53,7 @@ export async function POST({ request }) {
     }
 
     const { access_token } = JSON.parse(text);
+    console.log("DEV TOKEN:", access_token);
     return json({ access_token });
 }
 
