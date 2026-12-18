@@ -52,7 +52,7 @@ export async function initializeSdk(): Promise<DiscordSDK> {
 
     if (!auth) throw new Error("Discord authenticate failed");
     try {
-    await fetch("/api/Login", {
+    await fetch("/api/login", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ accessToken: access_token })
