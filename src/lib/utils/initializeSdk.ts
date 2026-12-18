@@ -49,10 +49,10 @@ export async function initializeSdk(): Promise<DiscordSDK> {
     if (!access_token) throw new Error("No access token in response");
 
     const auth = await discordSdk.commands.authenticate({ access_token });
-    
+
     if (!auth) throw new Error("Discord authenticate failed");
     try {
-    await fetch("/api/login", {
+    await fetch("/api/Login", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ accessToken: access_token })
